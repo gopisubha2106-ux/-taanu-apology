@@ -3,50 +3,81 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#170b18">
-<title>A little note for Taanu</title>
+<meta name="theme-color" content="#190b19">
+<title>A little apology for Taanu</title>
 <style>
-:root{color-scheme:dark;--pink:#ff8fbd;--deep:#170b18;--card:#2a1429;--muted:#d9b9cb}
-*{box-sizing:border-box}body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 50% 0%,#542344 0,#241126 48%,#100912 100%);color:#fff3fa;font-family:Georgia,serif;display:grid;place-items:center;padding:24px 16px calc(24px + env(safe-area-inset-bottom));overflow-x:hidden}
-main{width:min(100%,480px);position:relative;z-index:1}.card{background:#291528df;border:1px solid #f6a9ce55;border-radius:26px;padding:clamp(24px,7vw,38px);box-shadow:0 22px 80px #0008;text-align:center;backdrop-filter:blur(12px)}
-.kicker{font:600 11px/1.5 system-ui,sans-serif;letter-spacing:.24em;color:var(--pink);text-transform:uppercase}h1{font-size:clamp(32px,9vw,48px);font-weight:400;line-height:1.1;margin:14px 0}p{color:var(--muted);font:15px/1.7 system-ui,sans-serif}.hint{font-size:12px;color:#c99bb5}input,button{font:15px system-ui,sans-serif;border-radius:14px;width:100%;padding:15px;border:1px solid #f6a9ce66}input{background:#160d19;color:white;text-align:center;letter-spacing:.25em;margin:14px 0}button{background:linear-gradient(120deg,#ff9ac5,#dc5d9c);color:#270e20;font-weight:700;cursor:pointer;border:0;margin-top:12px;min-height:50px;touch-action:manipulation}button:active{transform:scale(.98)}.ghost{background:#ffffff10;color:#ffe5f1;border:1px solid #f6a9ce66}.hidden{display:none!important}.error{color:#ffb3d1;min-height:24px;font:13px system-ui,sans-serif}.star{font-size:64px;background:transparent;border:0;color:#ffe6a9;animation:twinkle 1.4s infinite alternate;margin:10px auto;width:auto;min-height:80px;padding:0}.wish{letter-spacing:normal;text-align:left}.final{font-size:15px;line-height:1.9;color:#ffe8f2;text-align:left}.final p{color:#ffe8f2}.float{position:fixed;inset:0;pointer-events:none;overflow:hidden}.spark{position:absolute;color:#ffb8d7;animation:fall linear infinite;opacity:.65}@keyframes twinkle{to{transform:scale(1.14) rotate(8deg);filter:drop-shadow(0 0 18px #ffd5e9)}}@keyframes fall{from{transform:translateY(-10vh) rotate(0)}to{transform:translateY(110vh) rotate(220deg)}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+:root{color-scheme:dark;--pink:#ff9bc8;--ink:#fff5fa;--panel:#32182f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;padding:24px 16px calc(28px + env(safe-area-inset-bottom));display:grid;place-items:center;background:radial-gradient(circle at 50% 8%,#71345b 0,#32172f 42%,#100912 100%);color:var(--ink);font-family:Georgia,serif}
+main{width:min(100%,460px)}
+.card{padding:clamp(24px,7vw,38px);border:1px solid #ffc1df55;border-radius:28px;background:#32182feF;box-shadow:0 22px 70px #0008;text-align:center}
+.kicker{font:600 11px system-ui;letter-spacing:.22em;text-transform:uppercase;color:var(--pink)}
+h1{font-size:clamp(32px,9vw,48px);line-height:1.08;margin:14px 0}
+p{line-height:1.65;color:#f4dce9}
+input,textarea{width:100%;padding:15px;border-radius:14px;border:1px solid #eaa8ca66;background:#1d101e;color:white;font-size:17px;text-align:center;margin:12px 0}
+textarea{text-align:left;resize:vertical;min-height:84px}
+button{border:0;border-radius:999px;padding:14px 22px;font-size:16px;font-weight:700;cursor:pointer;min-height:50px;touch-action:manipulation}
+.primary{background:var(--pink);color:#321329;width:100%;margin-top:10px}
+.secondary{background:#56334f;color:white;border:1px solid #f5b5d455}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}
+.error{color:#ffb3c5;min-height:24px;font:14px system-ui}
+.star{font-size:62px;background:transparent;color:#ffe2a6;display:block;margin:18px auto;animation:twinkle 1.5s infinite alternate}
+@keyframes twinkle{to{transform:scale(1.18) rotate(12deg);filter:drop-shadow(0 0 18px #ffd978)}}
+.message{font-size:18px;color:#fff}
+footer{font:11px system-ui;color:#cbaec0;margin-top:22px}
 </style>
 </head>
 <body>
-<div class="float" id="sky" aria-hidden="true"></div>
 <main>
 <section class="card" id="login">
-<div class="kicker">A little message for you</div><h1>Hey, Taanu</h1>
-<p>There's something I wanted to tell you. Enter the secret code to open it.</p>
-<form id="form"><input id="pass" type="password" inputmode="text" autocomplete="off" placeholder="Secret code" aria-label="Secret code"><button type="submit">Continue</button></form>
+<div class="kicker">A little birthday-free surprise</div>
+<h1>For Taanu</h1>
+<p>One small message is waiting for you.</p>
+<form id="passwordForm">
+<input id="password" type="password" inputmode="text" autocomplete="off" placeholder="Enter the secret code" aria-label="Secret code">
+<button class="primary" type="submit">Continue</button>
+</form>
 <div class="error" id="error" aria-live="polite"></div>
 </section>
-<section class="card hidden" id="starstep">
-<div class="kicker">A little wishing game</div><h1>Catch a shooting star</h1><p>A star is passing by. Tap it, then make a wish. You can keep your wish private.</p>
-<button class="star" id="star" aria-label="Catch the shooting star">✦</button>
-<p class="hint" id="starhint">Tap the star to catch it.</p>
-<div id="wishbox" class="hidden"><textarea class="wish" id="wish" rows="3" placeholder="Make a little wish (optional)"></textarea><button id="savewish">Keep my wish safe</button></div>
-<div class="hidden" id="wishdone"><p>Your wish is safe with the stars.</p><button id="toquestion">Continue</button></div>
+<section class="card hidden" id="wish">
+<div class="kicker">A wish for the stars</div>
+<h1>Make a little wish</h1>
+<p>Tap the shooting star, close your eyes, and make a wish.</p>
+<button class="star" id="shootingStar" aria-label="Make a wish">✦</button>
+<textarea id="wishText" placeholder="Your wish (optional)"></textarea>
+<button class="primary" id="saveWish">Send my wish to the stars</button>
+<p class="message hidden" id="wishDone">Your wish is safe with the stars.</p>
 </section>
-<section class="card hidden" id="question">
-<div class="kicker">One little question</div><h1>Taanu, will you forgive me?</h1><p>I have something important to ask you.</p>
-<button id="yes">YES</button><button class="ghost" id="no">NO</button><p class="hint" id="reply" aria-live="polite"></p>
+<section class="card hidden" id="forgive">
+<div class="kicker">One honest question</div>
+<h1 id="question">Taanu, will you forgive me?</h1>
+<p class="message" id="reply">I really hope you will.</p>
+<div class="actions">
+<button class="primary" id="yes">YES</button>
+<button class="secondary" id="no">NO</button>
+</div>
 </section>
-<section class="card hidden" id="ending">
-<div class="kicker">Thank you</div><h1>That made me smile!</h1><p>Thank you for giving me another chance, Taanu.</p>
-<div class="final"><p>Taanu, I'm really sorry for not coming to Ajantha. I should've been there. I'm genuinely sorry!</p><p>Next time we meet, I have a surprise for you!</p><p>That's all. No more excuses. Just one promise — next time, definitely!</p></div>
+<section class="card hidden" id="final">
+<div class="kicker">Thank you for hearing me</div>
+<h1>I'm really sorry, Taanu.</h1>
+<p class="message">Taanu, I'm really sorry for not coming to Ajantha. I should've been there. I'm genuinely sorry!</p>
+<p class="message">Next time we meet, I have a surprise for you!</p>
+<p class="message">That's all. No more excuses. Just one promise — next time, definitely!</p>
 </section>
+<footer>Made with care</footer>
 </main>
 <script>
-const $=id=>document.getElementById(id);
-function show(id){['login','starstep','question','ending'].forEach(x=>$(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
-$('form').addEventListener('submit',e=>{e.preventDefault();if($('pass').value.trim()==='22:03'){show('starstep');$('error').textContent='';}else{$('error').textContent='Not quite. Try that secret code once more.';$('pass').value='';$('pass').focus();}});
-$('star').addEventListener('click',()=>{$('star').textContent='✧';$('starhint').textContent='You caught it. Now make a wish.';$('wishbox').classList.remove('hidden');});
-$('savewish').addEventListener('click',()=>{$('wishbox').classList.add('hidden');$('wishdone').classList.remove('hidden');});
-$('toquestion').addEventListener('click',()=>show('question'));
-const replies=['No? I will try again with an even bigger sorry.','I am officially requesting one tiny forgiveness point.','Please reconsider. My apology department is working overtime.','Okay, I will wait here with my most sincere sorry.','That NO button is strong. My sorry is stronger.'];
-let n=0;$('no').addEventListener('click',()=>{$('reply').textContent=replies[n++%replies.length];});
-$('yes').addEventListener('click',()=>show('ending'));
-for(let i=0;i<22;i++){const s=document.createElement('span');s.className='spark';s.textContent=['✦','·','✧'][i%3];s.style.left=(Math.random()*100)+'%';s.style.animationDuration=(8+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*18)+'s';s.style.fontSize=(10+Math.random()*18)+'px';$('sky').appendChild(s);}
+const sections=['login','wish','forgive','final'];
+function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
+document.getElementById('passwordForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('password').value;if(v==='22:03'){show('wish');document.getElementById('error').textContent='';}else{document.getElementById('error').textContent='That code is not quite right. Try again.';}});
+let starTapped=false;
+document.getElementById('shootingStar').addEventListener('click',()=>{starTapped=true;document.getElementById('shootingStar').textContent='✧';});
+document.getElementById('saveWish').addEventListener('click',()=>{if(!starTapped){document.getElementById('shootingStar').focus();return;}document.getElementById('wishDone').classList.remove('hidden');setTimeout(()=>show('forgive'),1100);});
+const replies=['No? I will try again with a better apology.','My sorry is buffering... please wait.','Even the stars are asking you to say yes.','I owe you a proper apology and a treat.','Okay, one more sincere sorry.'];
+let noCount=0;
+document.getElementById('no').addEventListener('click',()=>{document.getElementById('reply').textContent=replies[noCount%replies.length];noCount++;});
+document.getElementById('yes').addEventListener('click',()=>{document.getElementById('question').textContent='Thank you, Taanu.';document.getElementById('reply').textContent='That means a lot to me.';document.querySelector('#forgive .actions').classList.add('hidden');setTimeout(()=>show('final'),1300);});
 </script>
-</body></html>
+</body>
+</html>
