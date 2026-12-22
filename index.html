@@ -43,7 +43,7 @@ footer{font:11px system-ui;color:#cbaec0;margin-top:22px}
 <section class="card hidden" id="wish">
 <div class="kicker">A wish for the stars</div>
 <h1>Make a little wish</h1>
-<p>Tap the shooting star, close your eyes, and make a wish.</p>
+<p>One last little thing. Tap the shooting star, close your eyes, and make a wish.</p>
 <button class="star" id="shootingStar" aria-label="Make a wish">✦</button>
 <textarea id="wishText" placeholder="Your wish (optional)"></textarea>
 <button class="primary" id="saveWish">Send my wish to the stars</button>
@@ -70,14 +70,14 @@ footer{font:11px system-ui;color:#cbaec0;margin-top:22px}
 <script>
 const sections=['login','wish','forgive','final'];
 function show(id){sections.forEach(s=>document.getElementById(s).classList.toggle('hidden',s!==id));}
-document.getElementById('passwordForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('password').value;if(v==='22:03'){show('wish');document.getElementById('error').textContent='';}else{document.getElementById('error').textContent='That code is not quite right. Try again.';}});
+document.getElementById('passwordForm').addEventListener('submit',e=>{e.preventDefault();const v=document.getElementById('password').value;if(v==='22:03'){show('forgive');document.getElementById('error').textContent='';}else{document.getElementById('error').textContent='That code is not quite right. Try again.';}});
 let starTapped=false;
 document.getElementById('shootingStar').addEventListener('click',()=>{starTapped=true;document.getElementById('shootingStar').textContent='✧';});
-document.getElementById('saveWish').addEventListener('click',()=>{if(!starTapped){document.getElementById('shootingStar').focus();return;}document.getElementById('wishDone').classList.remove('hidden');setTimeout(()=>show('forgive'),1100);});
+document.getElementById('saveWish').addEventListener('click',()=>{if(!starTapped){document.getElementById('shootingStar').focus();return;}document.getElementById('wishDone').classList.remove('hidden');document.getElementById('saveWish').textContent='Wish sent';});
 const replies=['No? I will try again with a better apology.','My sorry is buffering... please wait.','Even the stars are asking you to say yes.','I owe you a proper apology and a treat.','Okay, one more sincere sorry.'];
 let noCount=0;
 document.getElementById('no').addEventListener('click',()=>{document.getElementById('reply').textContent=replies[noCount%replies.length];noCount++;});
-document.getElementById('yes').addEventListener('click',()=>{document.getElementById('question').textContent='Thank you, Taanu.';document.getElementById('reply').textContent='That means a lot to me.';document.querySelector('#forgive .actions').classList.add('hidden');setTimeout(()=>show('final'),1300);});
+document.getElementById('yes').addEventListener('click',()=>{document.getElementById('question').textContent='Thank you, Taanu.';document.getElementById('reply').textContent='That means a lot to me.';document.querySelector('#forgive .actions').classList.add('hidden');setTimeout(()=>{show('final');setTimeout(()=>show('wish'),4500);},1300);});
 </script>
 </body>
 </html>
